@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-03-15T12:12:18.479373+00:00",
+  "marketplace": "wildberries",
+  "mode": "night_deep_run",
+  "profile": "stage",
+  "categories": [
+    "women_dress",
+    "women_blouse",
+    "women_jeans",
+    "women_skirt",
+    "women_coat"
+  ],
+  "stats": {
+    "women_dress": 180,
+    "women_blouse": 0,
+    "women_jeans": 180,
+    "women_skirt": 0,
+    "women_coat": 180
+  },
+  "quality": {
+    "marketplace": "wildberries",
+    "products_checked": 1142,
+    "attribute_completeness_avg": 0.2808,
+    "attribute_completeness_threshold": 0.45,
+    "below_threshold": 996,
+    "coverage": {
+      "color": 0.8179,
+      "material": 0.3634,
+      "fit": 0.1576,
+      "pattern": 0.0473,
+      "sleeve": 0.0044,
+      "length": 0.2942
+    }
+  },
+  "quality_gate": {
+    "passed": true,
+    "saved_total": 540,
+    "min_new_objects": 80,
+    "attribute_completeness": 0.2808,
+    "min_attribute_completeness": 0.15
+  },
+  "post_run": {
+    "dataset_export": {
+      "days": 45,
+      "marketplace": "wildberries",
+      "output_dir": "/app/artifacts/training_wb_nightly",
+      "manifest": {
+        "generated_at": "2026-03-15T12:12:19.303476+00:00",
+        "window_days": 45,
+        "marketplace_filter": "wildberries",
+        "files": {
+          "ranking_events_raw_jsonl": "/app/artifacts/training_wb_nightly/ranking_events_raw.jsonl",
+          "ranking_training_jsonl": "/app/artifacts/training_wb_nightly/ranking_training_dataset.jsonl",
+          "ranking_training_csv": "/app/artifacts/training_wb_nightly/ranking_training_dataset.csv",
+          "eval_ratings_jsonl": "/app/artifacts/training_wb_nightly/eval_ratings_dataset.jsonl",
+          "eval_ratings_csv": "/app/artifacts/training_wb_nightly/eval_ratings_dataset.csv"
+        },
+        "counts": {
+          "ranking_events_raw": 14,
+          "ranking_training_rows": 1,
+          "eval_rows": 2
+        }
+      }
+    },
+    "drift_snapshot": null,
+    "ranking_snapshot": null,
+    "errors": [
+      {
+        "step": "drift_snapshot",
+        "error": "Server error '503 Service Unavailable' for url 'http://app:8000/api/v1/ai/embeddings/drift/snapshot?collection=product&sample_limit=500&tag=wb_night_postrun'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+      },
+      {
+        "step": "ranking_snapshot",
+        "error": "Cannot run the event loop while another loop is running"
+      }
+    ]
+  }
+}

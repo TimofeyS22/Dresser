@@ -1,0 +1,3 @@
+id,task,prompt_version,model_name,rating_overall,rating_style_match,rating_weather_fit,rating_practicality,latency_ms,rater_id,created_at
+0e5739cb-bbb7-45d3-8ca0-2ef99051e033,outfit_generation,v1,qwen2.5:7b,5,5,4,5,842.1,qa-live,2026-03-14T18:05:58.956470+00:00
+faf814c7-57e5-49a6-bbec-443a7e6cd6f7,stylist_chat,v2,qwen2.5:7b,4,4,4,4,621.7,qa-live,2026-03-14T18:05:58.981027+00:00

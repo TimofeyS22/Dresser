@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-03-14T21:33:28.547707+00:00",
+  "window_days": 30,
+  "marketplace_filter": "wildberries",
+  "files": {
+    "ranking_events_raw_jsonl": "/app/artifacts/training_wb/ranking_events_raw.jsonl",
+    "ranking_training_jsonl": "/app/artifacts/training_wb/ranking_training_dataset.jsonl",
+    "ranking_training_csv": "/app/artifacts/training_wb/ranking_training_dataset.csv",
+    "eval_ratings_jsonl": "/app/artifacts/training_wb/eval_ratings_dataset.jsonl",
+    "eval_ratings_csv": "/app/artifacts/training_wb/eval_ratings_dataset.csv"
+  },
+  "counts": {
+    "ranking_events_raw": 14,
+    "ranking_training_rows": 1,
+    "eval_rows": 2
+  }
+}

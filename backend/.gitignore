@@ -1,0 +1,51 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Distribution
+dist/
+build/
+*.egg
+*.egg-info/
+.eggs/
+*.whl
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Alembic
+# (версии миграций обычно коммитятся)
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+
+# Load test artifacts
+loadtest/results/

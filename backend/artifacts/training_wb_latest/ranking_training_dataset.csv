@@ -1,0 +1,2 @@
+entity_type,entity_id,marketplace,brand,category,gender,season,source,color_primary,material_primary,fit_primary,pattern_primary,sleeve,length,opens,clicks,saves,events_total,weighted_score,unique_users,window_days
+product,33d6f89d-f37c-4476-85b7-12c421a211d3,wildberries,Nike,sneakers,unisex,demi,live_ingestion_validation,,,,,,,3,3,3,9,18.0,0,30

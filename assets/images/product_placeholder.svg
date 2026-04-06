@@ -1,0 +1,32 @@
+<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pbg1" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F4EE"/>
+      <stop offset="1" stop-color="#EDE3D5"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="300" y1="220" x2="300" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7E1F36" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#7E1F36" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#pbg1)"/>
+  <!-- Structured handbag silhouette -->
+  <!-- Handle -->
+  <path d="M250 240 Q250 180 300 180 Q350 180 350 240" fill="none" stroke="#C8A97E" stroke-width="2.5" stroke-opacity="0.4" stroke-linecap="round"/>
+  <!-- Bag body — structured trapezoid -->
+  <path d="M210 280 L200 530 Q200 550 220 550 L380 550 Q400 550 400 530 L390 280 Q350 268 300 266 Q250 268 210 280Z" fill="url(#bag)" stroke="#7E1F36" stroke-width="2" stroke-opacity="0.14" stroke-linejoin="round"/>
+  <!-- Top flap -->
+  <path d="M215 280 Q260 270 300 268 Q340 270 385 280 L388 310 Q345 298 300 296 Q255 298 212 310Z" fill="#7E1F36" fill-opacity="0.04" stroke="#7E1F36" stroke-width="1.2" stroke-opacity="0.1"/>
+  <!-- Clasp -->
+  <circle cx="300" cy="310" r="8" fill="none" stroke="#C8A97E" stroke-width="1.5" stroke-opacity="0.35"/>
+  <circle cx="300" cy="310" r="3" fill="#C8A97E" fill-opacity="0.2"/>
+  <!-- Stitching detail -->
+  <path d="M230 350 L230 500" fill="none" stroke="#7E1F36" stroke-width="0.8" stroke-opacity="0.06" stroke-dasharray="4 3"/>
+  <path d="M370 350 L370 500" fill="none" stroke="#7E1F36" stroke-width="0.8" stroke-opacity="0.06" stroke-dasharray="4 3"/>
+  <!-- Shadow -->
+  <ellipse cx="300" cy="570" rx="100" ry="8" fill="#7E1F36" fill-opacity="0.04"/>
+  <!-- Label -->
+  <text x="300" y="680" text-anchor="middle" fill="#7E1F36" fill-opacity="0.3" font-size="15" font-family="'SF Pro Text', Helvetica, sans-serif" letter-spacing="3">PRODUCT</text>
+  <!-- Brand dot -->
+  <circle cx="300" cy="720" r="3" fill="#C8A97E" fill-opacity="0.25"/>
+</svg>

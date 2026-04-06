@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dresser — AI-стилист в кармане</title>
+<meta name="description" content="Персональный AI-стилист, который знает ваш стиль. Умный гардероб, подбор образов и шопинг-ассистент.">
+<meta property="og:title" content="Dresser — AI-стилист в кармане">
+<meta property="og:description" content="Персональный AI-стилист, который знает ваш стиль.">
+<meta property="og:url" content="https://drssr.ru">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --noir: #0A0A0A;
+    --porcelain: #FAFAF8;
+    --burgundy: #7E1F36;
+    --burgundy-light: #9B2847;
+    --gold: #C4A265;
+    --sage: #7A8B6F;
+    --text-secondary: #6B6B6B;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--porcelain);
+    color: var(--noir);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .nav-brand {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--noir); }
+
+  .nav-btn {
+    padding: 8px 20px !important;
+    background: var(--noir) !important;
+    color: #fff !important;
+    border-radius: 50px;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+  }
+
+  .nav-btn:hover { color: #fff !important; }
+
+  .hero {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(126,31,54,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(196,162,101,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .brand {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.2s forwards;
+  }
+
+  .headline {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 300;
+    line-height: 1.15;
+    text-align: center;
+    max-width: 680px;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.4s forwards;
+  }
+
+  .headline em {
+    font-style: normal;
+    color: var(--burgundy);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.6s forwards;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.8s forwards;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: var(--noir);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(10,10,10,0.15);
+  }
+
+  .cta-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cta-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .features {
+    padding: 100px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .features-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .feature-card {
+    padding: 32px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid rgba(10,10,10,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10,10,10,0.06);
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .feature-icon.ai { background: rgba(126,31,54,0.08); color: var(--burgundy); }
+  .feature-icon.wardrobe { background: rgba(196,162,101,0.12); color: var(--gold); }
+  .feature-icon.shop { background: rgba(122,139,111,0.12); color: var(--sage); }
+
+  .feature-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(10,10,10,0.1);
+    margin: 0 auto;
+  }
+
+  footer {
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--noir);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--burgundy);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 20px; }
+    .features { padding: 60px 20px; }
+    .features-grid { gap: 20px; }
+    .feature-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Dresser</div>
+  <div class="nav-links">
+    <a href="/premium">Premium</a>
+    <a href="/login" class="nav-btn">Войти</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="brand">Dresser</div>
+  <h1 class="headline">Ваш <em>AI-стилист</em><br>всегда рядом</h1>
+  <p class="subtitle">Персональный стилист, умный гардероб и подбор образов — всё в одном приложении. Создан, чтобы вы выглядели безупречно каждый день.</p>
+  <div class="cta-group">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a class="cta-button" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.1 7.13 7.17 8.82 7.15C10.1 7.13 11.32 8.01 12.11 8.01C12.89 8.01 14.37 6.95 15.92 7.11C16.57 7.14 18.39 7.38 19.56 9.07C19.47 9.13 17.29 10.39 17.31 13.01C17.34 16.12 20.05 17.17 20.08 17.18C20.05 17.26 19.6 18.83 18.71 19.5ZM13.05 5.17C13.74 4.33 14.21 3.16 14.08 2C13.07 2.04 11.85 2.67 11.14 3.5C10.5 4.26 9.93 5.46 10.09 6.6C11.22 6.69 12.36 6.01 13.05 5.17Z"/></svg>
+        Скоро в App Store
+      </a>
+      <a class="cta-button" href="https://rustore.ru" style="background:var(--burgundy)">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0012 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31A5.983 5.983 0 006 7h12c0-2.21-1.2-4.15-2.97-5.18-.15-.09-.3-.18-.46-.26l-.04-.02v.01zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+        Скоро в RuStore
+      </a>
+    </div>
+    <span class="cta-hint">iOS &middot; Android &middot; Бесплатно</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="features">
+  <div class="features-label">Возможности</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon ai">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <h3 class="feature-title">AI-стилист</h3>
+      <p class="feature-desc">Чат с персональным стилистом, который знает ваш тип фигуры, предпочтения и гардероб.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon wardrobe">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+      </div>
+      <h3 class="feature-title">Умный гардероб</h3>
+      <p class="feature-desc">Каталогизируйте вещи, получайте рекомендации по сочетаниям и капсульным коллекциям.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon shop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <h3 class="feature-title">Маркетплейс</h3>
+      <p class="feature-desc">Находите вещи из актуальных коллекций российских брендов, подобранные под ваш стиль.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <div class="footer-brand">Dresser</div>
+  <div class="footer-links">
+    <a href="/premium">Подписка</a>
+    <a href="/contacts">Контакты</a>
+    <a href="/privacy">Конфиденциальность</a>
+    <a href="/terms">Оферта</a>
+  </div>
+  <p class="footer-copy">&copy; 2026 Dresser. Все права защищены.</p>
+</footer>
+
+</body>
+</html>

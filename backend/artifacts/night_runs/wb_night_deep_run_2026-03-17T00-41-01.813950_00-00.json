@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-03-17T00:41:01.813950+00:00",
+  "marketplace": "wildberries",
+  "mode": "night_deep_run",
+  "profile": "dev",
+  "categories": [
+    "women_dress",
+    "women_blouse",
+    "women_jeans",
+    "women_skirt",
+    "women_coat"
+  ],
+  "stats": {
+    "women_dress": 0,
+    "women_blouse": 0
+  },
+  "quality": {
+    "marketplace": "wildberries",
+    "products_checked": 1360,
+    "attribute_completeness_avg": 0.2766,
+    "attribute_completeness_threshold": 0.45,
+    "below_threshold": 1188,
+    "coverage": {
+      "color": 0.9713,
+      "material": 0.3338,
+      "fit": 0.1066,
+      "pattern": 0.039,
+      "sleeve": 0.0037,
+      "length": 0.2051
+    }
+  },
+  "quality_gate": {
+    "passed": false,
+    "saved_total": 0,
+    "min_new_objects": 10,
+    "attribute_completeness": 0.2766,
+    "min_attribute_completeness": 0.15
+  },
+  "post_run": {
+    "dataset_export": null,
+    "drift_snapshot": null,
+    "ranking_snapshot": null,
+    "errors": []
+  }
+}

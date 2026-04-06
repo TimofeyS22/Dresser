@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dresser Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--noir:#0A0A0A;--porcelain:#FAFAF8;--burgundy:#7E1F36;--gold:#C4A265}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--noir);color:#fff;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:680px;margin:0 auto}
+  .header-brand{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+  .header-user{font-size:13px;color:rgba(255,255,255,.5)}
+  .header-user a{color:var(--gold);text-decoration:none;font-weight:500}
+  .hero{text-align:center;padding:40px 24px 48px;max-width:520px;margin:0 auto}
+  .hero h1{font-size:clamp(28px,5vw,40px);font-weight:300;margin-bottom:16px;letter-spacing:-.01em;opacity:0;animation:up .6s ease-out .1s forwards}
+  .hero h1 span{color:var(--gold);font-weight:400}
+  .hero p{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7;opacity:0;animation:up .6s ease-out .25s forwards}
+  .current-plan{text-align:center;padding:12px;margin:0 auto 32px;max-width:600px;border-radius:12px;background:rgba(196,162,101,.08);border:1px solid rgba(196,162,101,.15);font-size:13px;color:var(--gold);display:none}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:600px;margin:0 auto 48px;padding:0 24px;opacity:0;animation:up .6s ease-out .4s forwards}
+  @media(max-width:520px){.plans{grid-template-columns:1fr}}
+  .plan{padding:28px 24px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s;cursor:pointer;position:relative}
+  .plan:hover{border-color:rgba(255,255,255,.15);transform:translateY(-2px)}
+  .plan.selected{border-color:var(--gold);background:rgba(196,162,101,.06)}
+  .plan-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--noir);font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 12px;border-radius:20px;white-space:nowrap}
+  .plan-name{font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
+  .plan.selected .plan-name{color:var(--gold)}
+  .plan-price{font-size:32px;font-weight:300;margin-bottom:4px}
+  .plan-price small{font-size:14px;color:rgba(255,255,255,.35)}
+  .plan-period{font-size:12px;color:rgba(255,255,255,.3);margin-bottom:16px}
+  .plan-features{list-style:none}
+  .plan-features li{font-size:13px;color:rgba(255,255,255,.55);padding:5px 0;display:flex;align-items:center;gap:8px}
+  .plan-features li::before{content:'✓';color:var(--gold);font-weight:600;font-size:11px;flex-shrink:0}
+  .pay-section{text-align:center;padding:0 24px 48px;max-width:600px;margin:0 auto;opacity:0;animation:up .6s ease-out .55s forwards}
+  .pay-btn{display:inline-flex;align-items:center;gap:8px;padding:16px 48px;background:linear-gradient(135deg,var(--gold),#D4B76A);color:var(--noir);border:none;border-radius:50px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s;letter-spacing:.02em}
+  .pay-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,162,101,.3)}
+  .pay-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  .pay-hint{font-size:12px;color:rgba(255,255,255,.3);margin-top:12px}
+  .pay-methods{display:flex;justify-content:center;gap:16px;margin-top:20px;font-size:12px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+  .auth-prompt{text-align:center;padding:32px 24px;max-width:480px;margin:0 auto;border:1px solid rgba(255,255,255,.06);border-radius:16px}
+  .auth-prompt p{color:rgba(255,255,255,.5);margin-bottom:16px;font-size:14px}
+  .auth-prompt a{display:inline-block;padding:12px 32px;background:var(--gold);color:var(--noir);border-radius:50px;text-decoration:none;font-weight:500;font-size:14px}
+  .back-link{display:block;text-align:center;padding:24px;font-size:13px;color:rgba(255,255,255,.3);text-decoration:none}
+  .back-link:hover{color:rgba(255,255,255,.5)}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-brand">Dresser</div>
+  <div class="header-user" id="headerUser"></div>
+</div>
+<div class="hero">
+  <h1>Раскройте <span>полный потенциал</span> вашего стиля</h1>
+  <p>Безлимитный AI-стилист, расширенная аналитика и персональные капсулы.</p>
+</div>
+<div class="current-plan" id="currentPlan"></div>
+<div class="plans">
+  <div class="plan" data-plan="premium" onclick="selectPlan('premium')">
+    <div class="plan-name">Premium</div>
+    <div class="plan-price">449 ₽ <small>/ мес</small></div>
+    <div class="plan-period">7 дней бесплатно</div>
+    <ul class="plan-features">
+      <li>Безлимитный AI-стилист</li>
+      <li>Style DNA анализ</li>
+      <li>Капсульные коллекции</li>
+      <li>Безлимитные свайпы</li>
+    </ul>
+  </div>
+  <div class="plan selected" data-plan="pro" onclick="selectPlan('pro')">
+    <div class="plan-badge">Выгодно</div>
+    <div class="plan-name">Pro</div>
+    <div class="plan-price">899 ₽ <small>/ мес</small></div>
+    <div class="plan-period">7 дней бесплатно</div>
+    <ul class="plan-features">
+      <li>Всё из Premium</li>
+      <li>Приоритетный AI</li>
+      <li>Еженедельные отчёты</li>
+      <li>Ранний доступ</li>
+      <li>Персональные рекомендации</li>
+    </ul>
+  </div>
+</div>
+<div class="pay-section" id="paySection" style="display:none">
+  <button class="pay-btn" id="payBtn" onclick="startPayment()">Оформить подписку</button>
+  <div class="pay-hint">Безопасная оплата через ЮKassa</div>
+  <div class="pay-methods"><span>SberPay</span><span>T-Pay</span><span>СБП</span><span>Visa / MC / МИР</span></div>
+</div>
+<div class="auth-prompt" id="authPrompt" style="display:none">
+  <p>Войдите в аккаунт Dresser, чтобы оформить подписку</p>
+  <a href="/login?next=/premium">Войти</a>
+</div>
+<a href="/" class="back-link">&larr; На главную</a>
+<script>
+let selectedPlan='pro',token=sessionStorage.getItem('access_token');
+function init(){
+  if(token){document.getElementById('paySection').style.display='block';document.getElementById('authPrompt').style.display='none';
+    const n=sessionStorage.getItem('user_name'),p=sessionStorage.getItem('user_plan')||'free';
+    document.getElementById('headerUser').innerHTML=n?`${n} · <a href="#" onclick="logout()">Выйти</a>`:'<a href="/login?next=/premium">Войти</a>';
+    if(p!=='free'){const el=document.getElementById('currentPlan');el.style.display='block';el.textContent=`Ваш текущий план: ${p[0].toUpperCase()+p.slice(1)}`}
+  }else{document.getElementById('paySection').style.display='none';document.getElementById('authPrompt').style.display='block';
+    document.getElementById('headerUser').innerHTML='<a href="/login?next=/premium">Войти</a>'}
+}
+function selectPlan(p){selectedPlan=p;document.querySelectorAll('.plan').forEach(el=>el.classList.toggle('selected',el.dataset.plan===p))}
+async function startPayment(){
+  const btn=document.getElementById('payBtn');btn.disabled=true;btn.textContent='Создаём платёж...';
+  try{
+    const r=await fetch('/api/v1/billing/create-payment',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify({plan:selectedPlan})});
+    if(r.status===401){sessionStorage.clear();window.location.href='/login?next=/premium';return}
+    if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.detail||'Ошибка')}
+    const d=await r.json();sessionStorage.setItem('pending_payment_id',d.payment_id);window.location.href=d.confirmation_url;
+  }catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='Оформить подписку'}
+}
+function logout(){sessionStorage.clear();token=null;init()}
+init();
+</script>
+</body>
+</html>

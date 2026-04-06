@@ -1,0 +1,37 @@
+<svg width="800" height="1066" viewBox="0 0 800 1066" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="1066" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8EEF5"/>
+      <stop offset="1" stop-color="#C9D6E8"/>
+    </linearGradient>
+    <linearGradient id="blazer" x1="400" y1="250" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#343741" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#343741" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1066" fill="url(#bg2)"/>
+  <!-- Mannequin head -->
+  <ellipse cx="400" cy="200" rx="26" ry="32" fill="none" stroke="#343741" stroke-width="1.8" stroke-opacity="0.15"/>
+  <!-- Neck -->
+  <line x1="400" y1="232" x2="400" y2="260" stroke="#343741" stroke-width="1.5" stroke-opacity="0.12"/>
+  <!-- Blazer shoulders -->
+  <path d="M320 290 Q360 265 400 263 Q440 265 480 290" fill="none" stroke="#343741" stroke-width="2" stroke-opacity="0.18" stroke-linecap="round"/>
+  <!-- Blazer body -->
+  <path d="M325 290 L330 480 Q340 490 365 492 L380 492 L395 270 L405 270 L420 492 L435 492 Q460 490 470 480 L475 290 Q440 270 400 268 Q360 270 325 290Z" fill="url(#blazer)" stroke="#343741" stroke-width="1.8" stroke-opacity="0.14"/>
+  <!-- Lapels -->
+  <path d="M395 270 L375 340 L395 340" fill="none" stroke="#343741" stroke-width="1.2" stroke-opacity="0.18" stroke-linejoin="round"/>
+  <path d="M405 270 L425 340 L405 340" fill="none" stroke="#343741" stroke-width="1.2" stroke-opacity="0.18" stroke-linejoin="round"/>
+  <!-- Shirt collar -->
+  <path d="M388 270 Q400 280 412 270" fill="none" stroke="#6A8CCF" stroke-width="1" stroke-opacity="0.25" stroke-linecap="round"/>
+  <!-- Trousers -->
+  <path d="M345 495 L340 750 L385 750 L395 510 L405 510 L415 750 L460 750 L455 495" fill="none" stroke="#343741" stroke-width="1.8" stroke-opacity="0.1" stroke-linejoin="round"/>
+  <path d="M345 495 L455 495" fill="none" stroke="#343741" stroke-width="1" stroke-opacity="0.08"/>
+  <!-- Belt -->
+  <path d="M348 495 Q400 490 452 495" fill="none" stroke="#C8A97E" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- Button -->
+  <circle cx="400" cy="380" r="3" fill="none" stroke="#343741" stroke-width="1" stroke-opacity="0.15"/>
+  <!-- Label -->
+  <text x="400" y="910" text-anchor="middle" fill="#343741" fill-opacity="0.45" font-size="34" font-family="'Playfair Display', Georgia, serif" font-weight="600" letter-spacing="6">SMART CASUAL</text>
+  <!-- Divider -->
+  <line x1="320" y1="940" x2="480" y2="940" stroke="#C8A97E" stroke-width="1" stroke-opacity="0.25"/>
+</svg>

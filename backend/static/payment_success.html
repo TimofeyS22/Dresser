@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оплата успешна — Dresser</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--noir:#0A0A0A;--porcelain:#FAFAF8;--burgundy:#7E1F36;--gold:#C4A265;--sage:#4CAF50}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--porcelain);color:var(--noir);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased}
+  .card{text-align:center;max-width:420px;width:100%;background:#fff;border-radius:20px;padding:48px 32px;box-shadow:0 4px 24px rgba(0,0,0,.06);opacity:0;animation:up .5s ease-out .1s forwards}
+  .icon{width:64px;height:64px;border-radius:50%;background:rgba(76,175,80,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+  .icon svg{width:32px;height:32px;color:var(--sage)}
+  .brand{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--burgundy);margin-bottom:8px}
+  h1{font-size:24px;font-weight:400;margin-bottom:12px}
+  p{font-size:15px;color:#6B6B6B;line-height:1.7;margin-bottom:32px}
+  p strong{color:var(--gold);font-weight:500}
+  .status{font-size:13px;color:#6B6B6B;margin-bottom:24px;min-height:20px}
+  .btn{display:inline-block;padding:14px 32px;background:var(--noir);color:#fff;border-radius:50px;text-decoration:none;font-family:inherit;font-size:14px;font-weight:500;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .back{display:block;margin-top:20px;font-size:13px;color:#aaa;text-decoration:none}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+  <div class="brand">Dresser</div>
+  <h1>Подписка активирована</h1>
+  <p>Ваш план <strong id="planName">Premium</strong> уже активен. Откройте приложение Dresser — все премиум-функции доступны.</p>
+  <div class="status" id="statusMsg">Проверяем статус оплаты...</div>
+  <a href="/" class="btn">На главную</a>
+  <a href="/premium" class="back">Управление подпиской</a>
+</div>
+<script>
+(async()=>{
+  const token=sessionStorage.getItem('access_token'),pid=sessionStorage.getItem('pending_payment_id'),
+    el=document.getElementById('statusMsg'),pn=document.getElementById('planName'),
+    plan=new URLSearchParams(window.location.search).get('plan');
+  if(plan)pn.textContent=plan[0].toUpperCase()+plan.slice(1);
+  if(!token||!pid){el.textContent='Войдите в приложение для активации.';return}
+  try{
+    const r=await fetch(`/api/v1/billing/verify-payment/${pid}`,{method:'POST',headers:{'Authorization':`Bearer ${token}`}});
+    if(r.ok){const d=await r.json();
+      if(d.status==='activated'||d.status==='already_activated'){el.textContent='Оплата подтверждена. Подписка активна.';sessionStorage.setItem('user_plan',d.plan);sessionStorage.removeItem('pending_payment_id')}
+      else if(d.status==='canceled')el.textContent='Платёж отменён.';
+      else el.textContent='Платёж обрабатывается. Подписка активируется автоматически.'}
+    else el.textContent='Подписка активируется в течение минуты.';
+  }catch{el.textContent='Подписка активируется автоматически.'}
+})();
+</script>
+</body>
+</html>

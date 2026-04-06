@@ -1,0 +1,57 @@
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.packages
+.pub-cache/
+.pub/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Keep .cursor/ for Cursor IDE
+!.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Build
+dist/
+*.egg
+*.egg-info/
+.eggs/
+
+# Logs & coverage
+*.log
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Misc
+*.bak
+*.tmp
+.cache/
+_flutter_sdk_backup/

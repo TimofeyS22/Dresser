@@ -1,0 +1,8 @@
+{
+    "server": "80.71.236.203",
+    "server_port": 443,
+    "local_port": 1080,
+    "password": "cfaz5cPEJXzyI3036aodyk",
+    "method": "chacha20-ietf-poly1305",
+    "remarks": "Ben"
+}

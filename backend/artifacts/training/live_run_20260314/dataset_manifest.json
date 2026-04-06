@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-03-14T18:06:51.194865+00:00",
+  "window_days": 30,
+  "files": {
+    "ranking_events_raw_jsonl": "/app/artifacts/training/live_run_20260314/ranking_events_raw.jsonl",
+    "ranking_training_jsonl": "/app/artifacts/training/live_run_20260314/ranking_training_dataset.jsonl",
+    "ranking_training_csv": "/app/artifacts/training/live_run_20260314/ranking_training_dataset.csv",
+    "eval_ratings_jsonl": "/app/artifacts/training/live_run_20260314/eval_ratings_dataset.jsonl",
+    "eval_ratings_csv": "/app/artifacts/training/live_run_20260314/eval_ratings_dataset.csv"
+  },
+  "counts": {
+    "ranking_events_raw": 14,
+    "ranking_training_rows": 2,
+    "eval_rows": 2
+  }
+}

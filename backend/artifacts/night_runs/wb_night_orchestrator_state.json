@@ -1,0 +1,8 @@
+{
+  "state": "degraded",
+  "last_task_id": "318f011d-1a16-4f1d-bb77-68eb53827fb5",
+  "started_at": "2026-03-27T00:55:01.674640+00:00",
+  "updated_at": "2026-03-27T00:55:10.515885+00:00",
+  "last_report_file": "/app/artifacts/night_runs/wb_night_orchestrator_2026-03-27T00-55-01.675644_00-00.json",
+  "last_error": null
+}

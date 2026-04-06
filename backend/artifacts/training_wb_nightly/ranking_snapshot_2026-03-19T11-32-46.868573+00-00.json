@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "generated_at": "2026-03-19T11:32:46.868573+00:00",
+  "days": 45,
+  "entity_type": "product",
+  "top": [
+    {
+      "entity_id": "33d6f89d-f37c-4476-85b7-12c421a211d3",
+      "score": 18.0,
+      "events_total": 9,
+      "opens": 3,
+      "clicks": 3,
+      "saves": 3,
+      "unique_users": 0
+    }
+  ]
+}

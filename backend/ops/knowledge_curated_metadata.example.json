@@ -1,0 +1,38 @@
+{
+  "samples": [
+    {
+      "source": "deepfashion",
+      "dataset_name": "DeepFashion",
+      "sample_key": "deepfashion_look_0001",
+      "image_url": "https://example.com/deepfashion/look_0001.jpg",
+      "style": "minimalist",
+      "season": "spring",
+      "gender": "female",
+      "description": "Minimal capsule look with straight trousers and cropped blazer",
+      "colors": ["beige", "white", "black"],
+      "body_type_tags": ["rectangle", "petite"],
+      "attribute_tags": ["tailored", "monochrome", "layered"],
+      "metadata": {
+        "license": "research-only",
+        "curation_score": 0.91
+      }
+    },
+    {
+      "source": "polyvore_outfits",
+      "dataset_name": "Polyvore Outfits",
+      "sample_key": "polyvore_set_1182",
+      "image_url": "https://example.com/polyvore/set_1182.jpg",
+      "style": "streetwear",
+      "season": "autumn",
+      "gender": "unisex",
+      "description": "Layered street set with bomber jacket and loose denim",
+      "colors": ["black", "gray", "blue"],
+      "body_type_tags": ["athletic", "inverted_triangle"],
+      "attribute_tags": ["oversized", "layered", "street"],
+      "metadata": {
+        "license": "research-only",
+        "curation_score": 0.88
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<svg width="800" height="1066" viewBox="0 0 800 1066" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="1066" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4EEE8"/>
+      <stop offset="1" stop-color="#DDD0C2"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="400" y1="230" x2="400" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7260" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#8B7260" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1066" fill="url(#bg3)"/>
+  <!-- Mannequin head -->
+  <ellipse cx="400" cy="205" rx="25" ry="30" fill="none" stroke="#6A5A4A" stroke-width="1.8" stroke-opacity="0.14"/>
+  <!-- Neck -->
+  <line x1="400" y1="235" x2="400" y2="258" stroke="#6A5A4A" stroke-width="1.5" stroke-opacity="0.1"/>
+  <!-- Oversized coat body — loose, flowing silhouette -->
+  <path d="M295 290 Q320 265 400 262 Q480 265 505 290 L520 750 Q460 768 400 770 Q340 768 280 750 L295 290Z" fill="url(#coat)" stroke="#6A5A4A" stroke-width="2" stroke-opacity="0.12" stroke-linejoin="round"/>
+  <!-- Wide collar / wrap -->
+  <path d="M340 270 Q370 300 395 320 L400 262" fill="none" stroke="#6A5A4A" stroke-width="1.5" stroke-opacity="0.15" stroke-linecap="round"/>
+  <path d="M460 270 Q430 300 405 320 L400 262" fill="none" stroke="#6A5A4A" stroke-width="1.5" stroke-opacity="0.15" stroke-linecap="round"/>
+  <!-- Wrap overlap -->
+  <path d="M395 320 Q398 420 395 520" fill="none" stroke="#6A5A4A" stroke-width="1" stroke-opacity="0.08"/>
+  <path d="M405 320 Q402 420 405 520" fill="none" stroke="#6A5A4A" stroke-width="1" stroke-opacity="0.08"/>
+  <!-- Belt/tie at waist -->
+  <path d="M330 480 Q365 470 400 468 Q435 470 470 480" fill="none" stroke="#C8A97E" stroke-width="1.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- Hanging belt end -->
+  <path d="M420 475 L425 530" fill="none" stroke="#C8A97E" stroke-width="1" stroke-opacity="0.2" stroke-linecap="round"/>
+  <!-- Hem flow -->
+  <path d="M280 750 Q330 758 380 752 Q400 750 420 752 Q470 758 520 750" fill="none" stroke="#6A5A4A" stroke-width="1" stroke-opacity="0.08" stroke-linecap="round"/>
+  <!-- Hanger hook -->
+  <path d="M400 170 Q416 170 414 184 Q412 196 400 198" fill="none" stroke="#C8A97E" stroke-width="1.8" stroke-opacity="0.35" stroke-linecap="round"/>
+  <!-- Label -->
+  <text x="400" y="910" text-anchor="middle" fill="#6A5A4A" fill-opacity="0.4" font-size="34" font-family="'Playfair Display', Georgia, serif" font-weight="600" letter-spacing="6">MINIMALIST</text>
+  <!-- Decorative dots -->
+  <circle cx="360" cy="950" r="2" fill="#C8A97E" fill-opacity="0.25"/>
+  <circle cx="400" cy="950" r="2" fill="#C8A97E" fill-opacity="0.25"/>
+  <circle cx="440" cy="950" r="2" fill="#C8A97E" fill-opacity="0.25"/>
+</svg>

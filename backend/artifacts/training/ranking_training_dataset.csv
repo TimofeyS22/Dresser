@@ -1,0 +1,3 @@
+entity_type,entity_id,marketplace,brand,category,gender,season,source,opens,clicks,saves,events_total,weighted_score,unique_users,window_days
+product,33d6f89d-f37c-4476-85b7-12c421a211d3,wildberries,Nike,,,,live_ingestion_validation,3,3,3,9,18.0,0,30
+outfit,58759beb-1fe1-4b3c-8706-711be981c93d,,,casual,female,summer,live_ingestion_validation,2,2,1,5,9.0,0,30

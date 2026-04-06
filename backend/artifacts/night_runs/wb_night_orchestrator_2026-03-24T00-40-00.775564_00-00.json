@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-03-24T00:40:00.775564+00:00",
+  "mode": "wb_night_orchestrator",
+  "steps": {
+    "wb_night_deep_run": {
+      "marketplace": "wildberries",
+      "skipped": true,
+      "reason": "disabled_marketplace"
+    },
+    "knowledge_ingest": {
+      "status": "failed",
+      "error": "Can't reconnect until invalid transaction is rolled back.  Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/20/8s2b)"
+    },
+    "postrun_checks": {
+      "overall": "degraded",
+      "critical_failures": [
+        "wb_quality_gate_failed",
+        "knowledge_quality_below_threshold",
+        "knowledge_empty_corpus"
+      ],
+      "wb": {
+        "quality_gate_passed": false,
+        "postrun_ok": true,
+        "postrun_errors_count": 0
+      },
+      "knowledge": {
+        "quality_avg": 0.0,
+        "quality_threshold": 0.45,
+        "quality_ok": false,
+        "new_objects": 0,
+        "samples_total": 0,
+        "has_data": false
+      }
+    }
+  },
+  "errors": [
+    {
+      "step": "knowledge_ingest",
+      "error": "Can't reconnect until invalid transaction is rolled back.  Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/20/8s2b)"
+    }
+  ],
+  "timing": {
+    "started_at": "2026-03-24T00:40:00.774082+00:00",
+    "finished_at": "2026-03-24T00:40:01.486699+00:00",
+    "duration_seconds": 0.713
+  },
+  "status": "degraded"
+}

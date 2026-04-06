@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-03-19T01:34:47.311214+00:00",
+  "mode": "wb_night_orchestrator",
+  "steps": {
+    "wb_night_deep_run": {
+      "generated_at": "2026-03-19T04:36:56.361096+00:00",
+      "marketplace": "wildberries",
+      "mode": "night_deep_run",
+      "profile": "dev",
+      "categories": [
+        "women_dress",
+        "women_blouse",
+        "women_jeans",
+        "women_skirt",
+        "women_coat"
+      ],
+      "stats": {},
+      "quality": {
+        "marketplace": "wildberries",
+        "products_checked": 1357,
+        "attribute_completeness_avg": 0.2874,
+        "attribute_completeness_threshold": 0.45,
+        "below_threshold": 1164,
+        "coverage": {
+          "color": 0.9713,
+          "material": 0.3419,
+          "fit": 0.1253,
+          "pattern": 0.0398,
+          "sleeve": 0.0037,
+          "length": 0.2424
+        }
+      },
+      "quality_gate": {
+        "passed": false,
+        "saved_total": 0,
+        "min_new_objects": 10,
+        "attribute_completeness": 0.2874,
+        "min_attribute_completeness": 0.15
+      },
+      "post_run": {
+        "dataset_export": null,
+        "drift_snapshot": null,
+        "ranking_snapshot": null,
+        "errors": []
+      },
+      "report_file": "/app/artifacts/night_runs/wb_night_deep_run_2026-03-19T04-36-56.361096_00-00.json"
+    },
+    "knowledge_ingest": {
+      "status": "ok",
+      "state": "completed",
+      "batch_id": "outfit_knowledge_20260319_043656",
+      "sections": {
+        "pinterest": {
+          "source": "pinterest",
+          "fetched": 3000,
+          "created": 28,
+          "updated": 2972,
+          "quality_avg": 0.7266
+        },
+        "curated": {
+          "source": "curated",
+          "fetched": 2,
+          "created": 0,
+          "updated": 2,
+          "invalid": 0,
+          "quality_avg": 1.0,
+          "file": "/app/artifacts/knowledge/curated_metadata.json"
+        }
+      },
+      "quality": {
+        "status": "ok",
+        "generated_at": "2026-03-19T04:37:00.631213+00:00",
+        "window_days": 30,
+        "samples_total": 99146,
+        "quality_avg": 0.6869,
+        "quality_min_threshold": 0.45,
+        "quality_by_source": {
+          "product_outfit_composition": 0.85,
+          "color_theory": 0.8741,
+          "polyvore": 0.7749,
+          "body_type": 0.8698,
+          "product_outfit_harmony": 0.9,
+          "style_archetype": 0.8519,
+          "seasonal_trend": 0.8264,
+          "capsule_wardrobe": 0.8366,
+          "deepfashion": 0.5752,
+          "polyvore_outfits": 1.0,
+          "pinterest": 0.7254,
+          "outfit_composition": 0.8343,
+          "material_compat": 0.7546
+        },
+        "samples_by_source": {
+          "product_outfit_composition": 1050,
+          "color_theory": 4529,
+          "polyvore": 26000,
+          "body_type": 2541,
+          "product_outfit_harmony": 24,
+          "style_archetype": 2268,
+          "seasonal_trend": 2856,
+          "capsule_wardrobe": 2148,
+          "deepfashion": 50001,
+          "polyvore_outfits": 1,
+          "pinterest": 3028,
+          "outfit_composition": 3509,
+          "material_compat": 1191
+        },
+        "window_runs": 11,
+        "last_run": {
+          "started_at": "2026-03-19T04:36:56.388344+00:00",
+          "finished_at": "2026-03-19T04:37:00.132301+00:00",
+          "state": "completed",
+          "new_objects": 28,
+          "quality_ratio": 0.8633,
+          "coverage_ratio": 0.0093,
+          "sources": {
+            "pinterest": {
+              "source": "pinterest",
+              "fetched": 3000,
+              "created": 28,
+              "updated": 2972,
+              "quality_avg": 0.7266
+            },
+            "curated": {
+              "source": "curated",
+              "fetched": 2,
+              "created": 0,
+              "updated": 2,
+              "invalid": 0,
+              "quality_avg": 1.0,
+              "file": "/app/artifacts/knowledge/curated_metadata.json"
+            }
+          }
+        }
+      },
+      "ingestion_run": {
+        "source": "outfit_knowledge",
+        "new_objects": 28,
+        "errors": 0
+      }
+    },
+    "postrun_checks": {
+      "overall": "degraded",
+      "critical_failures": [
+        "wb_quality_gate_failed"
+      ],
+      "wb": {
+        "quality_gate_passed": false,
+        "postrun_ok": true,
+        "postrun_errors_count": 0
+      },
+      "knowledge": {
+        "quality_avg": 0.6869,
+        "quality_threshold": 0.45,
+        "quality_ok": true,
+        "new_objects": 28,
+        "samples_total": 99146,
+        "has_data": true
+      }
+    }
+  },
+  "errors": [],
+  "timing": {
+    "started_at": "2026-03-19T01:34:47.311193+00:00",
+    "finished_at": "2026-03-19T04:37:00.631417+00:00",
+    "duration_seconds": 10933.32
+  },
+  "status": "degraded"
+}

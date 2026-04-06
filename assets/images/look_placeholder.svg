@@ -1,0 +1,35 @@
+<svg width="800" height="1066" viewBox="0 0 800 1066" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1066" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F4EE"/>
+      <stop offset="1" stop-color="#E8D5B5"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="400" y1="200" x2="400" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7E1F36" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#7E1F36" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1066" fill="url(#bg)"/>
+  <!-- Mannequin head -->
+  <ellipse cx="400" cy="215" rx="28" ry="34" fill="none" stroke="#7E1F36" stroke-width="2" stroke-opacity="0.18"/>
+  <!-- Neck -->
+  <line x1="400" y1="249" x2="400" y2="280" stroke="#7E1F36" stroke-width="1.5" stroke-opacity="0.15"/>
+  <!-- Shoulders -->
+  <path d="M340 300 Q370 280 400 280 Q430 280 460 300" fill="none" stroke="#7E1F36" stroke-width="2" stroke-opacity="0.2" stroke-linecap="round"/>
+  <!-- Cocktail dress body -->
+  <path d="M345 300 Q355 360 365 420 Q370 460 350 520 L310 720 Q400 750 490 720 L450 520 Q430 460 435 420 Q445 360 455 300 Q430 290 400 288 Q370 290 345 300Z" fill="url(#dress)" stroke="#7E1F36" stroke-width="2" stroke-opacity="0.15" stroke-linejoin="round"/>
+  <!-- Waist accent -->
+  <path d="M365 420 Q382 415 400 414 Q418 415 435 420" fill="none" stroke="#C8A97E" stroke-width="1.5" stroke-opacity="0.35" stroke-linecap="round"/>
+  <!-- Neckline detail -->
+  <path d="M358 305 Q380 320 400 322 Q420 320 442 305" fill="none" stroke="#C8A97E" stroke-width="1" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- Hem flutter -->
+  <path d="M310 720 Q340 730 370 722 Q385 718 400 720 Q415 718 430 722 Q460 730 490 720" fill="none" stroke="#7E1F36" stroke-width="1.5" stroke-opacity="0.12" stroke-linecap="round"/>
+  <!-- Hanger hook -->
+  <path d="M400 180 Q418 180 416 195 Q414 208 400 210" fill="none" stroke="#C8A97E" stroke-width="2" stroke-opacity="0.4" stroke-linecap="round"/>
+  <!-- Decorative circle -->
+  <circle cx="400" cy="900" r="40" fill="none" stroke="#C8A97E" stroke-width="1" stroke-opacity="0.2"/>
+  <!-- Brand monogram -->
+  <text x="400" y="910" text-anchor="middle" fill="#7E1F36" fill-opacity="0.2" font-size="32" font-family="'Playfair Display', Georgia, serif" font-weight="600">D</text>
+  <!-- Subtle label -->
+  <text x="400" y="970" text-anchor="middle" fill="#7E1F36" fill-opacity="0.35" font-size="16" font-family="'SF Pro Text', Helvetica, sans-serif" letter-spacing="4">DRESSER LOOK</text>
+</svg>

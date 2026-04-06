@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAMID.com.example.dresser",
+        "paths": [
+          "/outfit/*",
+          "/product/*",
+          "/premium",
+          "/stylist",
+          "/explore"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "TEAMID.com.example.dresser"
+    ]
+  }
+}

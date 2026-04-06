@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-03-15T21:15:23.330048+00:00",
+  "mode": "wb_night_orchestrator",
+  "steps": {
+    "wb_night_deep_run": {
+      "generated_at": "2026-03-15T21:17:14.348766+00:00",
+      "marketplace": "wildberries",
+      "mode": "night_deep_run",
+      "profile": "stage",
+      "categories": [
+        "women_dress",
+        "women_blouse",
+        "women_jeans",
+        "women_skirt",
+        "women_coat"
+      ],
+      "stats": {
+        "women_dress": 180,
+        "women_blouse": 180,
+        "women_jeans": 180,
+        "women_skirt": 180,
+        "women_coat": 180
+      },
+      "quality": {
+        "marketplace": "wildberries",
+        "products_checked": 1142,
+        "attribute_completeness_avg": 0.2808,
+        "attribute_completeness_threshold": 0.45,
+        "below_threshold": 996,
+        "coverage": {
+          "color": 0.8179,
+          "material": 0.3634,
+          "fit": 0.1576,
+          "pattern": 0.0473,
+          "sleeve": 0.0044,
+          "length": 0.2942
+        }
+      },
+      "quality_gate": {
+        "passed": true,
+        "saved_total": 900,
+        "min_new_objects": 80,
+        "attribute_completeness": 0.2808,
+        "min_attribute_completeness": 0.15
+      },
+      "post_run": {
+        "dataset_export": {
+          "days": 45,
+          "marketplace": "wildberries",
+          "output_dir": "/app/artifacts/training_wb_nightly",
+          "manifest": {
+            "generated_at": "2026-03-15T21:17:14.864727+00:00",
+            "window_days": 45,
+            "marketplace_filter": "wildberries",
+            "files": {
+              "ranking_events_raw_jsonl": "/app/artifacts/training_wb_nightly/ranking_events_raw.jsonl",
+              "ranking_training_jsonl": "/app/artifacts/training_wb_nightly/ranking_training_dataset.jsonl",
+              "ranking_training_csv": "/app/artifacts/training_wb_nightly/ranking_training_dataset.csv",
+              "eval_ratings_jsonl": "/app/artifacts/training_wb_nightly/eval_ratings_dataset.jsonl",
+              "eval_ratings_csv": "/app/artifacts/training_wb_nightly/eval_ratings_dataset.csv"
+            },
+            "counts": {
+              "ranking_events_raw": 14,
+              "ranking_training_rows": 1,
+              "eval_rows": 2
+            }
+          }
+        },
+        "drift_snapshot": null,
+        "ranking_snapshot": {
+          "days": 45,
+          "limit": 100,
+          "output_file": "/app/artifacts/training_wb_nightly/ranking_snapshot_2026-03-15T21-17-15.009598+00-00.json",
+          "top_count": 1
+        },
+        "errors": [
+          {
+            "step": "drift_snapshot",
+            "error": "Server error '503 Service Unavailable' for url 'http://app:8000/api/v1/ai/embeddings/drift/snapshot?collection=product&sample_limit=500&tag=wb_night_postrun'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+          }
+        ]
+      },
+      "report_file": "/app/artifacts/night_runs/wb_night_deep_run_2026-03-15T21-17-14.348766_00-00.json"
+    },
+    "knowledge_ingest": {
+      "status": "ok",
+      "state": "completed",
+      "batch_id": "outfit_knowledge_20260315_211715",
+      "sections": {
+        "pinterest": {
+          "source": "pinterest",
+          "fetched": 0,
+          "created": 0,
+          "updated": 0,
+          "quality_avg": null
+        },
+        "curated": {
+          "source": "curated",
+          "fetched": 0,
+          "created": 0,
+          "updated": 0,
+          "invalid": 0,
+          "quality_avg": null,
+          "file": "/app/artifacts/knowledge/curated_metadata.json"
+        }
+      },
+      "quality": {
+        "status": "ok",
+        "generated_at": "2026-03-15T21:17:15.047970+00:00",
+        "window_days": 30,
+        "samples_total": 0,
+        "quality_avg": null,
+        "quality_min_threshold": 0.45,
+        "quality_by_source": {},
+        "samples_by_source": {},
+        "window_runs": 1,
+        "last_run": {
+          "started_at": "2026-03-15T21:13:15.142583+00:00",
+          "finished_at": "2026-03-15T21:13:15.246377+00:00",
+          "state": "completed",
+          "new_objects": 0,
+          "quality_ratio": 0.0,
+          "coverage_ratio": 0.0,
+          "sources": {
+            "pinterest": {
+              "source": "pinterest",
+              "fetched": 0,
+              "created": 0,
+              "updated": 0,
+              "quality_avg": null
+            },
+            "curated": {
+              "source": "curated",
+              "fetched": 0,
+              "created": 0,
+              "updated": 0,
+              "invalid": 0,
+              "quality_avg": null,
+              "file": "/app/artifacts/knowledge/curated_metadata.json"
+            }
+          }
+        }
+      },
+      "ingestion_run": {
+        "source": "outfit_knowledge",
+        "new_objects": 0,
+        "errors": 0
+      }
+    },
+    "postrun_checks": {
+      "overall": "degraded",
+      "critical_failures": [
+        "wb_postrun_errors",
+        "knowledge_quality_below_threshold",
+        "knowledge_empty_corpus"
+      ],
+      "wb": {
+        "quality_gate_passed": true,
+        "postrun_ok": false,
+        "postrun_errors_count": 1
+      },
+      "knowledge": {
+        "quality_avg": 0.0,
+        "quality_threshold": 0.45,
+        "quality_ok": false,
+        "new_objects": 0,
+        "samples_total": 0,
+        "has_data": false
+      }
+    }
+  },
+  "errors": [],
+  "timing": {
+    "started_at": "2026-03-15T21:15:23.329991+00:00",
+    "finished_at": "2026-03-15T21:17:15.048790+00:00",
+    "duration_seconds": 111.719
+  },
+  "status": "degraded"
+}

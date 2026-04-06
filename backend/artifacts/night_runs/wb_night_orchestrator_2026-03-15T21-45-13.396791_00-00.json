@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-03-15T21:45:13.396791+00:00",
+  "mode": "wb_night_orchestrator",
+  "steps": {
+    "wb_night_deep_run": {
+      "generated_at": "2026-03-15T21:46:35.676084+00:00",
+      "marketplace": "wildberries",
+      "mode": "night_deep_run",
+      "profile": "stage",
+      "categories": [
+        "women_dress",
+        "women_blouse",
+        "women_jeans",
+        "women_skirt",
+        "women_coat"
+      ],
+      "stats": {},
+      "quality": {
+        "marketplace": "wildberries",
+        "products_checked": 1142,
+        "attribute_completeness_avg": 0.2808,
+        "attribute_completeness_threshold": 0.45,
+        "below_threshold": 996,
+        "coverage": {
+          "color": 0.8179,
+          "material": 0.3634,
+          "fit": 0.1576,
+          "pattern": 0.0473,
+          "sleeve": 0.0044,
+          "length": 0.2942
+        }
+      },
+      "quality_gate": {
+        "passed": false,
+        "saved_total": 0,
+        "min_new_objects": 80,
+        "attribute_completeness": 0.2808,
+        "min_attribute_completeness": 0.15
+      },
+      "post_run": {
+        "dataset_export": null,
+        "drift_snapshot": null,
+        "ranking_snapshot": null,
+        "errors": []
+      },
+      "report_file": "/app/artifacts/night_runs/wb_night_deep_run_2026-03-15T21-46-35.676084_00-00.json"
+    },
+    "knowledge_ingest": {
+      "status": "ok",
+      "state": "completed",
+      "batch_id": "outfit_knowledge_20260315_214635",
+      "sections": {
+        "pinterest": {
+          "source": "pinterest",
+          "fetched": 0,
+          "created": 0,
+          "updated": 0,
+          "quality_avg": null
+        },
+        "curated": {
+          "source": "curated",
+          "fetched": 2,
+          "created": 0,
+          "updated": 2,
+          "invalid": 0,
+          "quality_avg": 1.0,
+          "file": "/app/artifacts/knowledge/curated_metadata.json"
+        }
+      },
+      "quality": {
+        "status": "ok",
+        "generated_at": "2026-03-15T21:46:35.714997+00:00",
+        "window_days": 30,
+        "samples_total": 2,
+        "quality_avg": 1.0,
+        "quality_min_threshold": 0.45,
+        "quality_by_source": {
+          "deepfashion": 1.0,
+          "polyvore_outfits": 1.0
+        },
+        "samples_by_source": {
+          "deepfashion": 1,
+          "polyvore_outfits": 1
+        },
+        "window_runs": 4,
+        "last_run": {
+          "started_at": "2026-03-15T21:46:35.685718+00:00",
+          "finished_at": "2026-03-15T21:46:35.707196+00:00",
+          "state": "completed",
+          "new_objects": 0,
+          "quality_ratio": 1.0,
+          "coverage_ratio": 0.0,
+          "sources": {
+            "pinterest": {
+              "source": "pinterest",
+              "fetched": 0,
+              "created": 0,
+              "updated": 0,
+              "quality_avg": null
+            },
+            "curated": {
+              "source": "curated",
+              "fetched": 2,
+              "created": 0,
+              "updated": 2,
+              "invalid": 0,
+              "quality_avg": 1.0,
+              "file": "/app/artifacts/knowledge/curated_metadata.json"
+            }
+          }
+        }
+      },
+      "ingestion_run": {
+        "source": "outfit_knowledge",
+        "new_objects": 0,
+        "errors": 0
+      }
+    },
+    "postrun_checks": {
+      "overall": "degraded",
+      "critical_failures": [
+        "wb_quality_gate_failed"
+      ],
+      "wb": {
+        "quality_gate_passed": false,
+        "postrun_ok": true,
+        "postrun_errors_count": 0
+      },
+      "knowledge": {
+        "quality_avg": 1.0,
+        "quality_threshold": 0.45,
+        "quality_ok": true,
+        "new_objects": 0,
+        "samples_total": 2,
+        "has_data": true
+      }
+    }
+  },
+  "errors": [],
+  "timing": {
+    "started_at": "2026-03-15T21:45:13.396774+00:00",
+    "finished_at": "2026-03-15T21:46:35.715042+00:00",
+    "duration_seconds": 82.318
+  },
+  "status": "degraded"
+}
